@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conquest, Coffee, and the Long War: A Guatemala History Companion</title>
+<style>
+  :root {
+    --paper: #F8F7F3;
+    --ink: #27221C;
+    --muted: #6F675B;
+    --indigo: #33475B;
+    --cochineal: #8E2F3C;
+    --gold: #B9892E;
+    --line: #DDD8CE;
+    --box: #F0EEE6;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
+    font-size: clamp(16px, 2.4vw, 18px);
+    line-height: 1.65;
+  }
+  .wrap { max-width: 700px; margin: 0 auto; padding: 0 20px 80px 20px; }
+  header.doc {
+    padding: 56px 0 28px 0;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 8px;
+  }
+  .eyebrow {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 10px 0;
+  }
+  h1 {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-size: clamp(30px, 6vw, 42px);
+    line-height: 1.12;
+    margin: 0 0 14px 0;
+    font-weight: 700;
+  }
+  .dek { font-size: clamp(17px, 2.6vw, 20px); color: var(--muted); margin: 0; }
+  h2 {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-size: clamp(24px, 4.4vw, 30px);
+    line-height: 1.2;
+    margin: 10px 0 6px 0;
+  }
+  h3 {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-size: clamp(19px, 3.2vw, 22px);
+    margin: 34px 0 8px 0;
+  }
+  p { margin: 0 0 16px 0; }
+  a { color: var(--indigo); }
+  sup a { text-decoration: none; font-family: system-ui, sans-serif; font-size: 0.72em; color: var(--cochineal); }
+
+  /* Era sections. Each era opens with a woven band whose colors shift:
+     indigo and gold for the colony, gold heavy for the coffee state,
+     cochineal heavy for the war. The dyes are the point: indigo, cochineal
+     red, and maize gold are the historic colors of highland weaving. */
+  .band { height: 7px; border-radius: 2px; margin: 56px 0 18px 0; }
+  .band.colony   { background: repeating-linear-gradient(90deg, var(--indigo) 0 26px, var(--gold) 26px 34px, var(--paper) 34px 38px, var(--indigo) 38px 64px); }
+  .band.coffee   { background: repeating-linear-gradient(90deg, var(--gold) 0 26px, var(--indigo) 26px 34px, var(--paper) 34px 38px, var(--gold) 38px 64px); }
+  .band.spring   { background: repeating-linear-gradient(90deg, #4E7A4E 0 26px, var(--gold) 26px 34px, var(--paper) 34px 38px, #4E7A4E 38px 64px); }
+  .band.war      { background: repeating-linear-gradient(90deg, var(--cochineal) 0 26px, var(--ink) 26px 34px, var(--paper) 34px 38px, var(--cochineal) 38px 64px); }
+  .band.memory   { background: repeating-linear-gradient(90deg, var(--indigo) 0 20px, var(--cochineal) 20px 28px, var(--gold) 28px 34px, var(--paper) 34px 38px, var(--indigo) 38px 58px); }
+
+  .years {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 2px 0;
+  }
+
+  /* Callout boxes */
+  .callout {
+    background: var(--box);
+    border-left: 4px solid var(--gold);
+    padding: 14px 16px;
+    margin: 22px 0;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.95em;
+  }
+  .callout.route { border-left-color: var(--gold); }
+  .callout.dispute { border-left-color: var(--indigo); }
+  .callout.grave { border-left-color: var(--cochineal); }
+  .callout .label {
+    display: block;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .callout p:last-child { margin-bottom: 0; }
+
+  /* Table of contents */
+  nav.toc {
+    background: var(--box);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin: 26px 0 10px 0;
+    font-size: 0.95em;
+  }
+  nav.toc ol { margin: 8px 0 0 0; padding-left: 22px; }
+  nav.toc li { margin-bottom: 5px; }
+
+  /* Sources */
+  ol.sources { padding-left: 22px; font-size: 0.92em; }
+  ol.sources li { margin-bottom: 10px; }
+  .backnote { color: var(--muted); font-size: 0.9em; }
+
+  .colophon {
+    margin-top: 48px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.88em;
+  }
+  strong { font-weight: 700; }
+  blockquote {
+    margin: 20px 0 20px 0;
+    padding: 4px 0 4px 18px;
+    border-left: 3px solid var(--cochineal);
+    color: #4A4238;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="doc">
+  <p class="eyebrow">Guatemala trip companion · Part Two of the history</p>
+  <h1>Conquest, Coffee, and the Long War</h1>
+  <p class="dek">Guatemala from the fall of Tikal to the peace of 1996, with heavy emphasis on the civil war. Written to be read alongside the places on our August itinerary.</p>
+</header>
+
+<nav class="toc">
+  <span class="label eyebrow" style="margin:0;">Contents</span>
+  <ol>
+    <li><a href="#bridge">The bridge: what happened after Tikal fell (900-1524)</a></li>
+    <li><a href="#conquest">Conquest (1524-1541)</a></li>
+    <li><a href="#colony">The Colony (1541-1821)</a></li>
+    <li><a href="#coffee">Independence and the Coffee State (1821-1944)</a></li>
+    <li><a href="#spring">The Ten Years of Spring (1944-1954)</a></li>
+    <li><a href="#war">The Civil War (1960-1996)</a></li>
+    <li><a href="#memory">Memory and Aftermath (1996 to today)</a></li>
+    <li><a href="#belize">Sidebar: Belize, the claim, and the border crossing</a></li>
+    <li><a href="#etiquette">A note on traveling through this history</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ol>
+</nav>
+
+<p><strong>How this document works.</strong> Same rules as the Tikal narrative. Superscript numbers link to the sources at the bottom, all with live links. Where scholars disagree or numbers are contested, the document says so in a marked box rather than picking a side quietly. Anything that is inference rather than established fact is flagged as such in the text. The civil war section is the longest by design, because it is the part of Guatemalan history that most shapes the places and people we will actually meet.</p>
+
+<p><strong>One warning up front.</strong> The civil war material includes massacres and violence against civilians, described plainly but not graphically. It is heavy reading. It is also arguably the single most useful thing a visitor to the western highlands can carry in their head, because the war happened most intensely in exactly the region the trip covers: El Quiché (Chichicastenango) and the Lake Atitlán towns.</p>
+
+<!-- ============================================================ -->
+<div class="band colony" id="bridge"></div>
+<p class="years">Circa 900 to 1524</p>
+<h2>The bridge: what happened after Tikal fell</h2>
+
+<p>The Tikal narrative ended with the great lowland cities emptying out around 900 AD. The Maya did not vanish. The center of gravity moved, first to northern Yucatán, and in Guatemala up into the cool volcanic highlands, the same highlands the trip climbs into on day one.</p>
+
+<p>By the 1400s the highlands were divided among rival Maya kingdoms that map almost exactly onto the peoples we will meet. The <strong>K'iche'</strong> built the most powerful state, ruled from a fortified capital called Q'umarkaj near modern Santa Cruz del Quiché, about 20 minutes north of Chichicastenango. The <strong>Kaqchikel</strong> broke away from the K'iche' and founded their own capital at Iximche'. The <strong>Tz'utujil</strong> held the south shore of Lake Atitlán, ruling from a site beside today's Santiago Atitlán. These three nations fought each other constantly over land, tribute, and the cacao-rich Pacific slope.<sup><a href="#src1">1</a></sup></p>
+
+<p>Hold onto those three names. K'iche', Kaqchikel, and Tz'utujil are not ancient history. They are the living languages and identities of Chichicastenango, of the Panajachel area, and of Santiago Atitlán respectively, and their rivalry in the 1400s is the reason the Spanish conquest played out the way it did.</p>
+
+<div class="callout route">
+  <span class="label">On our route</span>
+  <p>One small island kingdom skipped this whole story: the Itza of Lake Petén Itzá held out in the lowlands until 1697, making the island of Flores (their capital, Nojpetén) the last independent Maya kingdom in the Americas. We sleep on that island August 12 and 13. It was conquered 173 years after the highlands fell.</p>
+</div>
+
+<!-- ============================================================ -->
+<div class="band colony" id="conquest"></div>
+<p class="years">1524 to 1541</p>
+<h2>Conquest</h2>
+
+<p>In early 1524, three years after the fall of the Aztec capital, Hernán Cortés sent his most aggressive captain south. <strong>Pedro de Alvarado</strong> entered Guatemala with roughly 120 to 135 Spanish horsemen and foot soldiers, and, crucially, several thousand Indigenous Mexican allies, mostly Tlaxcalans and Cholulans. Modern historians stress that this was never really a "Spanish" conquest in manpower terms. The Indigenous allies did most of the fighting, and they left their mark on the map: Nahuatl place names all over Guatemala, including "Guatemala" itself (from Quauhtemallan, "place of many trees") and "Atitlán."<sup><a href="#src1">1</a></sup></p>
+
+<p>Alvarado's campaign followed a pattern he would repeat for years: exploit the existing rivalries. The Kaqchikel, longtime enemies of the K'iche', allied with him. Together they crushed the K'iche' armies near Quetzaltenango in battles remembered in Guatemalan legend through the figure of the K'iche' commander Tecún Umán, who is said to have died in single combat with Alvarado. (The duel is legend built on later documents, not verified history, but Tecún Umán is today Guatemala's official national hero, and his face is on the half-quetzal note.) Alvarado then accepted an invitation into the K'iche' capital Q'umarkaj, suspected a trap, seized the lords who came to parley, burned them alive, and burned the city.<sup><a href="#src1">1</a></sup></p>
+
+<p>The alliance with the Kaqchikel lasted months. Alvarado's demands for gold, tribute, and labor were so extreme that the Kaqchikel abandoned their own capital and rose against him in late 1524, beginning roughly six years of guerrilla war in the highlands, remembered as the Kaqchikel rebellion. Alvarado won, with a brutality that shocked even other conquistadors. Bartolomé de las Casas, the great Spanish critic of the conquest, singled Alvarado out by name.<sup><a href="#src1">1</a></sup></p>
+
+<p>Two things did more killing than any battle. The first was disease. Smallpox had swept through the highlands ahead of the Spaniards, in about 1520, killing rulers and commoners alike before a single European was seen there. Waves of epidemics over the following century killed, by most scholarly estimates, the large majority of the Maya population. The second was the machinery of forced labor that followed the soldiers, which is the next section's story.</p>
+
+<div class="callout route">
+  <span class="label">On our route</span>
+  <p>Alvarado founded the Spanish capital, Santiago de los Caballeros de Guatemala, in 1524 beside his Kaqchikel allies' territory. After his death in 1541, a volcanic mudslide destroyed the second site of that capital, and in 1543 it was refounded in the Panchoy valley. That third capital is the city we stay in: Antigua.<sup><a href="#src2">2</a></sup></p>
+</div>
+
+<!-- ============================================================ -->
+<div class="band colony" id="colony"></div>
+<p class="years">1541 to 1821</p>
+<h2>The Colony</h2>
+
+<h3>The capital of Central America</h3>
+<p>For 230 years, the city now called Antigua was not a sleepy colonial town. It was <strong>Santiago de Guatemala, capital of the Captaincy General of Guatemala</strong>, the seat of Spanish government, church, and courts for a territory covering most of Central America, from Chiapas in Mexico down through Costa Rica.<sup><a href="#src2">2</a></sup> Everything monumental we will see there, the Cathedral, La Merced, the convents, the university, was built as the infrastructure of an imperial capital. It was one of the three great cities of Spanish America, often ranked with Mexico City and Lima.</p>
+
+<h3>How the colony actually worked</h3>
+<p>The economic engine of colonial Guatemala was Maya labor, extracted through a sequence of legal systems that changed names more than substance. The <strong>encomienda</strong> granted a conquistador the tribute and labor of specific Indigenous towns. When the Crown curbed encomiendas, the <strong>repartimiento</strong> replaced them: each Maya town owed a rotating quota of workers to Spanish farms and projects. Alongside labor extraction, the Spanish forcibly consolidated scattered Maya populations into planned grid towns called <strong>congregaciones</strong> or reducciones, each centered on a church and plaza, where the population could be taxed, converted, and watched.</p>
+
+<p>This matters for the trip because almost every highland town we will visit, Chichicastenango included, has that colonial grid-and-church skeleton laid over a much older Maya identity. The famous result is not replacement but layering. At Santo Tomás church in Chichicastenango, built in the 1540s on the platform of a Maya temple, K'iche' ritual specialists burn incense and offerings on the front steps, exactly as the itinerary describes, blending Maya and Catholic practice. That blend, often called <em>costumbre</em>, is a 480-year-old negotiation, not a recent tourist performance.</p>
+
+<div class="callout route">
+  <span class="label">On our route: Chichicastenango and the Popol Vuh</span>
+  <p>The full Popol Vuh retelling in the companion primer exists because of Chichicastenango. Around 1701 to 1703, the Dominican friar Francisco Ximénez, parish priest of Chichicastenango, was shown a K'iche' manuscript of the Popol Vuh, transcribed it, and translated it. Every version in the world descends from his copy. The K'iche' authors who wrote the original alphabetic text in the 1550s were almost certainly nobles from Q'umarkaj, the capital Alvarado burned. So the town we visit on market day, August 9, is the reason the Maya creation epic survived at all.</p>
+</div>
+
+<p>One counterweight deserves mention. In the 1540s Bartolomé de las Casas and his Dominicans negotiated an experiment: the Verapaz region ("true peace," northeast of the highlands) would be converted peacefully, without conquest or encomienda. It partly worked, and it fed reform laws that gave Indigenous towns legal standing, communal land titles, and their own municipal governments. Those colonial-era communal land titles become a central plot point 300 years later, so file that away.</p>
+
+<h3>Earthquakes and the end of the old capital</h3>
+<p>Santiago de Guatemala sits in a valley ringed by volcanoes on top of a seismic triple junction, and the colonial record reads like a demolition log: major destructive earthquakes in 1717, 1751, and then the catastrophe. On <strong>July 29, 1773</strong>, the Santa Marta earthquake, estimated around magnitude 7.5, leveled much of the city. Roughly 500 to 600 people died immediately and at least 600 more died afterward from hunger and disease.<sup><a href="#src3">3</a></sup> The Crown had debated moving the capital since 1717. This time it decided. In 1776 the capital was formally transferred about 45 kilometers east to a new city, Nueva Guatemala de la Asunción, today's Guatemala City. The ruined old capital was ordered abandoned, though many residents never left, and it became known simply as la Antigua Guatemala, "the old Guatemala."<sup><a href="#src2">2</a>,<a href="#src3">3</a></sup></p>
+
+<p>That order to abandon is, ironically, why Antigua is beautiful. Because the capital, the money, and the rebuilding all moved to Guatemala City, Antigua was never modernized over. The ruins stayed ruins, the baroque facades stayed put, and in 1979 UNESCO listed the whole city as a World Heritage Site.<sup><a href="#src2">2</a></sup></p>
+
+<div class="callout dispute">
+  <span class="label">A date worth noticing</span>
+  <p>The Santa Marta earthquake struck on July 29, 1773, and the first draft of this document happened to be written on July 29, 2026, exactly 253 years later. No deeper meaning, just a good piece of trivia to deploy in Antigua.</p>
+</div>
+
+<!-- ============================================================ -->
+<div class="band coffee" id="coffee"></div>
+<p class="years">1821 to 1944</p>
+<h2>Independence and the Coffee State</h2>
+
+<h3>Independence without a war, then decades of them</h3>
+<p>Central America's independence in <strong>1821</strong> was strangely quiet: the colonial elite in Guatemala City signed a declaration, largely to get ahead of events in Mexico, and no independence war was fought. What followed was messier. Guatemala passed briefly through the Mexican Empire, then anchored a Central American Federation that tore itself apart, and by the late 1830s a conservative caudillo named <strong>Rafael Carrera</strong>, a mestizo pig farmer turned general who rose leading a peasant revolt, ruled Guatemala. He governed until 1865, restored the Church's position, and, importantly for the Maya, largely protected Indigenous communal lands and left highland town self-government alone. Historians debate his legacy, but many Maya communities remembered the conservative decades as a reprieve.</p>
+
+<h3>1871: the Liberal Revolution, and what coffee did</h3>
+<p>The pivot on which modern Guatemalan history turns is not independence. It is coffee. In the mid-1800s Guatemala's main export was cochineal, a red dye made from insects raised on cactus around Antigua and Amatitlán. When European chemists invented synthetic dyes in the 1850s and 1860s, the cochineal economy collapsed, and the planter class went looking for a replacement crop. Coffee grew superbly on the volcanic Pacific slope. But coffee needs two things cochineal did not: a lot of land, and a lot of seasonal labor.</p>
+
+<p>In 1871 Liberal revolutionaries overthrew the conservatives, and from 1873 <strong>Justo Rufino Barrios</strong> ruled as president-dictator, in a period Guatemalans still call La Reforma. He expelled the Jesuits, confiscated Church property, secularized schools, built railroads and telegraphs, and above all rebuilt the economy around coffee.<sup><a href="#src4">4</a></sup> The dark side of the Reform is what it did to get coffee its land and labor:</p>
+
+<p><strong>Land.</strong> Decree 170 (1877) allowed communal Indigenous lands, the ones colonial law had protected and Carrera had defended, to be broken up and sold. Hundreds of thousands of hectares passed to coffee planters, army officers, and immigrant growers, including a large German planter community in the Verapaz and around Quetzaltenango.<sup><a href="#src4">4</a></sup></p>
+
+<p><strong>Labor.</strong> The state revived and systematized forced labor. The <strong>mandamiento</strong> obligated Maya towns to send work gangs to the plantations; debt peonage laws then bound workers to estates through wages advanced against future harvests. In 1934 the dictator Jorge Ubico replaced debt peonage with a vagrancy law requiring every man without enough land to prove 100 to 150 days of plantation work per year, which changed the paperwork more than the reality.</p>
+
+<div class="callout dispute">
+  <span class="label">Why this section matters most</span>
+  <p>Nearly every serious history of the civil war, including the UN truth commission's report, roots the conflict here rather than in the Cold War. The coffee state created the two structural facts that defined Guatemala into the 1990s: extreme land concentration (a small elite holding most productive land) and a state whose army and laws existed largely to move Maya labor onto plantations.<sup><a href="#src7">7</a></sup> The Cold War supplied the weapons and the vocabulary. The land supplied the war.</p>
+</div>
+
+<h3>United Fruit and the dictators</h3>
+<p>Around 1900, under dictator Manuel Estrada Cabrera, the Boston-based <strong>United Fruit Company</strong> entered Guatemala, and by the 1930s it was the country's largest landowner and employer. It owned vast banana lands on both coasts (most of it deliberately held uncultivated as reserve), controlled the only Atlantic port, and through a subsidiary owned the national railroad, meaning nearly all of Guatemala's trade paid tolls to one company.<sup><a href="#src5">5</a>,<a href="#src6">6</a></sup> Guatemalans called it <em>El Pulpo</em>, the Octopus. The last of the old-style dictators, <strong>Jorge Ubico</strong> (1931 to 1944), gave United Fruit sweeping concessions, ran the country like a police state, and was finally brought down in 1944 by a general strike of students, teachers, and professionals.</p>
+
+<!-- ============================================================ -->
+<div class="band spring" id="spring"></div>
+<p class="years">1944 to 1954</p>
+<h2>The Ten Years of Spring</h2>
+
+<p>On <strong>October 20, 1944</strong>, reformist junior officers and armed civilians overthrew Ubico's handpicked successor. The date is still a national holiday. What followed is remembered as the Ten Years of Spring, Guatemala's first and, for four decades, only real experiment with democracy.</p>
+
+<p><strong>Juan José Arévalo</strong>, a philosophy professor elected in a landslide in December 1944, wrote a new constitution, established the labor code, social security, and a massive school-building program.<sup><a href="#src5">5</a></sup> His elected successor, Colonel <strong>Jacobo Árbenz</strong>, took office in 1951 and went at the core problem, land. At the time, roughly 2 percent of the population controlled about 70 percent of the arable land, most of it idle.<sup><a href="#src6">6</a></sup></p>
+
+<p><strong>Decree 900</strong>, the 1952 agrarian reform, expropriated only uncultivated land on large estates, with compensation paid in bonds based on the land's declared tax value. About 500,000 people, mostly Maya campesinos, received land. The elegant trap in the law was the compensation formula: United Fruit had spent decades understating its land values to minimize taxes, so when Guatemala expropriated around 400,000 idle acres, it offered compensation matching United Fruit's own tax declarations. The company, backed by the US State Department, demanded roughly 25 times more.<sup><a href="#src5">5</a>,<a href="#src6">6</a></sup></p>
+
+<h3>1954: Operation PBSUCCESS</h3>
+<p>United Fruit ran a sophisticated lobbying and public relations campaign in Washington painting Árbenz as a Soviet beachhead. It had remarkable access: Secretary of State John Foster Dulles and CIA Director Allen Dulles were brothers whose old law firm had represented United Fruit.<sup><a href="#src5">5</a></sup> Historians still argue about the balance of motives, corporate pressure versus genuine Cold War alarm (Árbenz had legalized the small Guatemalan communist party and a few of its members advised him, though none held cabinet posts, and the CIA's own retrospective histories found no Soviet control). What is not disputed, because the CIA's own documents were declassified in the 1990s, is what happened next.<sup><a href="#src5">5</a></sup></p>
+
+<p>President Eisenhower authorized <strong>Operation PBSUCCESS</strong> in August 1953. The CIA armed and trained roughly 480 exiles under Colonel <strong>Carlos Castillo Armas</strong> in Honduras and Nicaragua, ran a clandestine radio station broadcasting fake news of a massive rebel advance, bombed Guatemala City with unmarked planes, and prepared assassination lists (the agency's first known assassination manuals were written for this operation).<sup><a href="#src5">5</a></sup> The invasion force itself was small and militarily weak, but the psychological campaign convinced the Guatemalan army that resisting meant war with the United States. The officers refused to fight, and on <strong>June 27, 1954</strong>, Árbenz resigned and went into exile. Castillo Armas took power, reversed the land reform (returning nearly all expropriated land), banned unions and peasant leagues, and began registering and arresting tens of thousands of "communists."<sup><a href="#src5">5</a>,<a href="#src6">6</a></sup></p>
+
+<div class="callout grave">
+  <span class="label">Why 1954 is the hinge</span>
+  <p>The UN truth commission later opened its account of the war's causes here: the coup "put an end to a decade of democratic experience" and closed off peaceful reform as a path, teaching a generation that change through elections was impossible.<sup><a href="#src7">7</a></sup> Nearly every guerrilla leader of the next 40 years cited 1954 as their political origin story. And in 1999 a US president would stand in Guatemala City and say American support for what followed "was wrong."<sup><a href="#src15">15</a></sup> That quote comes at the end of this document, where it belongs chronologically. But the road to it starts here.</p>
+</div>
+
+<!-- ============================================================ -->
+<div class="band war" id="war"></div>
+<p class="years">1960 to 1996</p>
+<h2>The Civil War</h2>
+
+<p>Thirty-six years. An estimated 200,000 people killed or disappeared, the great majority of them Maya civilians killed by their own government's forces.<sup><a href="#src7">7</a>,<a href="#src8">8</a></sup> It was the longest and, by nearly every measure, the bloodiest of Latin America's Cold War conflicts, and yet it remains the least known abroad. What follows is the war in five phases. The geography matters throughout: the war began in the ladino (non-Maya) east, and its most terrible years happened in the Maya west, in exactly the highlands our trip crosses.</p>
+
+<h3>Phase one: the spark (1954 to 1963)</h3>
+<p>The regime installed in 1954 did not stabilize the country. Castillo Armas was assassinated by a palace guard in 1957; the elections after him were rigged. The trigger came from inside the army. On <strong>November 13, 1960</strong>, nationalist junior officers revolted, angered by corruption and by the government secretly letting the CIA train the Bay of Pigs invasion force on Guatemalan soil. The revolt failed, but two escaped lieutenants, Marco Antonio Yon Sosa and Luis Turcios Lima, went to the eastern mountains and founded the <strong>MR-13</strong> movement, the seed of the guerrilla insurgency. That date, November 13, 1960, is the conventional start of the war.<sup><a href="#src7">7</a></sup> In 1962, after huge urban protests were shot down, MR-13 merged with student and communist groups into the <strong>FAR</strong> (Rebel Armed Forces).</p>
+
+<h3>Phase two: the eastern war, and the invention of the dirty war (1962 to 1972)</h3>
+<p>The first insurgency was small, a few hundred fighters in the Sierra de las Minas in the ladino east, and it was crushed. With US military aid, advisors, and training, the Guatemalan army ran a counterinsurgency campaign in 1966 to 1968 that killed several thousand civilians in the east to eliminate a few hundred guerrillas. Estimates for civilian dead in that campaign alone commonly run from 3,000 to 8,000, and the exact number is genuinely unknown.</p>
+
+<p>More consequential than the body count was the machinery invented in these years, because it defined the next three decades. Government-linked <strong>death squads</strong> with names like Mano Blanca (White Hand) appeared, publishing lists of people who then turned up dead. And in March 1966 Guatemalan security forces secretly seized, interrogated, and killed some 28 to 33 opposition figures whose bodies were never returned. Human rights historians widely cite this as the first case of systematic <strong>forced disappearance</strong> in Latin America, a technique that would spread across the continent and claim roughly 45,000 people in Guatemala alone.<sup><a href="#src7">7</a>,<a href="#src8">8</a></sup> The violence reached the capital too: the US ambassador, John Gordon Mein, was killed by FAR gunmen in 1968, the first US ambassador assassinated in office anywhere. By the early 1970s the eastern guerrillas were beaten and the survivors scattered.</p>
+
+<h3>Phase three: the war moves into the Maya highlands (1972 to 1978)</h3>
+<p>In January 1972 a column of fifteen surviving guerrillas crossed from Mexico into the Ixcán jungle of northern El Quiché and founded the <strong>EGP</strong> (Guerrilla Army of the Poor). A second group, <strong>ORPA</strong> (Organization of the People in Arms), spent most of the 1970s quietly organizing before launching operations in 1979 from the volcanic slopes around Lake Atitlán and the coastal piedmont. This phase changed the war's character completely, because for the first time the guerrillas deliberately recruited among the Maya, and for the first time large numbers of Maya, squeezed by land scarcity, plantation labor, and local military commissioners, joined or sympathized.</p>
+
+<p>Three events accelerated everything. The <strong>1976 earthquake</strong> (February 4, roughly 23,000 dead, over a million homeless, with adobe highland villages hit worst) exposed the state's indifference and supercharged grassroots organizing through churches and cooperatives. In 1978 highland and plantation workers founded the <strong>CUC</strong>, the first national campesino organization led by Maya. And on <strong>May 29, 1978</strong>, in the town of Panzós, the army fired on Q'eqchi' villagers gathered in the plaza over land titles, killing dozens (commonly cited figures range from about 35 to over 50). Panzós is usually marked as the opening of the war's catastrophic phase.<sup><a href="#src7">7</a></sup></p>
+
+<h3>Phase four: La Violencia (1978 to 1983)</h3>
+<p>Guatemalans call these years simply <em>La Violencia</em>. The UN truth commission later found that <strong>81 percent of all the violations it documented across 36 years of war occurred in 1981 to 1983</strong>, under two presidents: General Romeo Lucas García (1978 to 1982) and General Efraín Ríos Montt (1982 to 1983).<sup><a href="#src7">7</a></sup></p>
+
+<p>Under Lucas García the terror was everywhere at once. In the cities, death squads killed students, professors, union leaders, journalists, politicians, and priests by the thousands. On <strong>January 31, 1980</strong>, campesinos from El Quiché, protesting army killings, occupied the Spanish Embassy; police stormed it against the ambassador's explicit pleas and 37 people burned to death inside, including Vicente Menchú, father of future Nobel laureate Rigoberta Menchú. Spain broke diplomatic relations. In the highlands, the army began selective massacres, then, from late 1981, a full <strong>scorched earth campaign</strong>: destroying villages suspected of supporting the guerrillas, killing the inhabitants, burning houses and crops.</p>
+
+<p>On March 23, 1982, junior officers ousted Lucas García and installed General <strong>Efraín Ríos Montt</strong>, an evangelical convert who preached Sunday sermons on television while intensifying the campaign under the slogan <em>fusiles y frijoles</em>, "rifles and beans": food and amnesty for villages that submitted, annihilation for those that did not. The machinery of these two years is worth stating plainly, because it is what the courts and the truth commission later ruled on:</p>
+
+<p><strong>Massacres.</strong> The truth commission documented <strong>626 village massacres</strong> carried out by state forces, defined as the deliberate killing of five or more defenseless people, frequently accompanied by torture, rape, the killing of children, and the destruction of the village afterward. Hundreds of villages were erased from the map entirely.<sup><a href="#src7">7</a>,<a href="#src8">8</a></sup></p>
+
+<p><strong>Civil patrols.</strong> The army conscripted virtually the entire adult male population of the highlands into <strong>PACs</strong> (Civil Self-Defense Patrols), which at their peak enrolled somewhere near a million men. Patrollers were forced, under threat of being killed as subversives, to patrol, inform on neighbors, and at times participate in massacres. This is the war's cruelest legacy: in many villages, victims and coerced perpetrators were neighbors and relatives, and still are.<sup><a href="#src7">7</a></sup></p>
+
+<p><strong>Displacement.</strong> Somewhere between 500,000 and 1.5 million people were displaced; roughly 150,000 fled to Mexico. Survivors in some zones lived for years as "Communities of Population in Resistance" hiding in the mountains while the army hunted them. Others were concentrated into army-controlled "model villages."<sup><a href="#src7">7</a></sup></p>
+
+<p><strong>Genocide.</strong> The truth commission concluded that in at least four regions, including the Ixil area of El Quiché, the state committed "acts of genocide" against Maya groups: the army identified entire Maya populations, not individuals, as the internal enemy, and set out to destroy them in whole or in part.<sup><a href="#src7">7</a>,<a href="#src8">8</a></sup></p>
+
+<div class="callout grave">
+  <span class="label">On our route: this happened here</span>
+  <p><strong>El Quiché</strong>, the department we enter on August 9 to visit Chichicastenango, was the epicenter. The truth commission found that nearly half of all the violations it documented nationwide occurred in El Quiché alone.<sup><a href="#src7">7</a></sup> Chichicastenango itself saw killings, disappearances, and army and PAC control, though the largest massacres were in the Ixil towns further north. <strong>Lake Atitlán</strong> was an ORPA zone and Santiago Atitlán suffered terribly: by local counts, hundreds of Atitecos (some accounts say over a thousand) were killed or disappeared through the 1980s, and the town's American priest, Father Stanley Rother of Oklahoma, was murdered in his rectory on July 28, 1981. He was beatified in 2017, the first US-born martyr so recognized.<sup><a href="#src9">9</a></sup> <strong>Petén</strong>, where we fly on August 12, was FAR territory, and its most infamous atrocity was Dos Erres (December 1982), where an army special forces unit killed more than 200 villagers; the site is about two hours from Flores. None of this is ancient. A Guatemalan in their mid 50s today was a teenager during La Violencia.</p>
+</div>
+
+<h3>Phase five: the long ending (1983 to 1996)</h3>
+<p>Ríos Montt lasted 17 months before his own defense minister, Óscar Mejía Víctores, deposed him in August 1983. By then the highland insurgency was militarily broken, though the war smoldered on for 13 more years at lower intensity. The army, having won on the ground, managed a controlled transition: a new constitution in 1985, and in 1986 the first civilian president in 16 years, Vinicio Cerezo. Civilian government did not mean civilian control; the army retained veto power, and killings and disappearances continued through the late 1980s and early 1990s, which is exactly the period of the Santiago Atitlán story below.</p>
+
+<p>The guerrilla groups (EGP, ORPA, FAR, and the communist PGT) had united in 1982 as the <strong>URNG</strong>. Peace came slowly, pushed by regional accords, the Cold War's end, and Guatemala's international isolation. Direct talks began in 1991. In 1993 President Jorge Serrano tried to seize dictatorial powers in a self-coup and was forced out within days by courts, business, and street protest, a genuine turning point for civilian institutions. Under UN moderation, the sides signed a series of thematic accords (human rights, resettlement, Indigenous rights, socioeconomic issues, the role of the army), then a definitive ceasefire in Oslo on December 4, 1996, and finally, in Guatemala City's National Palace on <strong>December 29, 1996</strong>, the Accord for a Firm and Lasting Peace, ending the war.<sup><a href="#src10">10</a>,<a href="#src11">11</a></sup> Rigoberta Menchú, a K'iche' woman from El Quiché whose father died in the Spanish Embassy fire, had received the Nobel Peace Prize in 1992, putting the Maya experience of the war before the world.</p>
+
+<div class="callout route">
+  <span class="label">On our route: Santiago Atitlán, December 2, 1990</span>
+  <p>We will likely visit or pass Santiago Atitlán by boat on August 10. Late on December 1, 1990, drunken soldiers from the army base at Panabaj, on the town's edge, assaulted residents; the town bell rang, and by early morning several thousand unarmed Tz'utujil townspeople marched to the base to protest. Soldiers opened fire on the crowd, killing 13 or 14 people, including children (accounts differ on the exact count), and wounding around 20.<sup><a href="#src9">9</a></sup> What happened next had never happened in Guatemala: instead of retreating into silence, the town gathered over 20,000 signatures, the national press and Congress took their side, and on December 20 the army abandoned the base. Santiago Atitlán became the first town in the country to expel the army, peacefully, and it policed itself from then on.<sup><a href="#src9">9</a></sup> The base site is now the Parque de la Paz (Peace Park), a small memorial about a kilometer south of the center, with graves and a stone bearing the presidential decree. If the walking route allows and anyone wants a quiet ten minutes with this history, that is the place.</p>
+</div>
+
+<h3>The American thread, 1954 to 1996</h3>
+<p>US involvement did not end with the 1954 coup; it changed form by decade, and it runs through every phase above. In the 1960s Washington largely built Guatemala's counterinsurgency state. US military aid, advisors, and Green Beret trainers supported the eastern campaign; USAID's public safety program trained and equipped the police; hundreds of officers passed through the US Army's School of the Americas; and declassified documents show a US security advisor helping organize the 1966 sweeps that produced the first mass forced disappearances, while US funds established the telecommunications center that wired the army, police, and presidential intelligence unit into a single apparatus.<sup><a href="#src7">7</a>,<a href="#src13">13</a></sup> The truth commission later concluded that US training and assistance reinforced the national security doctrine that defined dissent itself as the internal enemy, with direct bearing on the violations that followed.<sup><a href="#src7">7</a></sup></p>
+
+<p>In 1977 the Carter administration conditioned military aid on human rights, Guatemala's generals refused the terms, and overt US military aid stopped just as the worst years began. The gap was filled largely by Israel (rifles, advisors, and intelligence technology), with smaller roles for Argentina and Taiwan. The Reagan administration pushed to re-engage: in early December 1982, days before the Dos Erres massacre, President Reagan met Ríos Montt and told reporters the general was getting a "bum rap" on human rights, and limited military sales resumed the following year.</p>
+
+<p>Overt aid returned under civilian rule after 1986, then was cut again in December 1990 after the army murdered an American innkeeper, Michael DeVine, with covert CIA payments to its assets inside military intelligence ordered stopped at the same time. The payments continued anyway. In March 1995 it became public that a paid CIA asset, Colonel Julio Roberto Alpírez, was implicated both in the DeVine killing and in the torture and death of guerrilla commander Efraín Bámaca, whose American wife, Jennifer Harbury, had spent years of protests and hunger strikes demanding answers.<sup><a href="#src17">17</a>,<a href="#src18">18</a></sup> That scandal is what finally severed the relationship, more than four decades after PBSUCCESS: the CIA cut off its Guatemalan assets and its director dismissed two senior officers over the affair.</p>
+
+<p>The official accounting came in 1996, when the presidential Intelligence Oversight Board reported that it found no evidence the CIA had ordered or known in advance of the killings, but that several of the agency's paid assets and liaison contacts were credibly implicated in ordering, planning, or taking part in serious abuses, that the agency had paid insufficient attention to such allegations from the early 1980s through late 1994, and that Congress had been kept in the dark.<sup><a href="#src17">17</a>,<a href="#src18">18</a></sup> Human rights groups called the review far too narrow, since it covered only cases touching US citizens after 1984. Three years later the UN truth commission put the US role into its final report, and a US president answered it; that exchange appears in the Memory section below, where it belongs.</p>
+
+<div class="callout dispute">
+  <span class="label">Honest numbers</span>
+  <p>The figures quoted everywhere, roughly <strong>200,000 dead and disappeared</strong>, come from the UN-sponsored truth commission (CEH), and it is worth knowing how they were built. The CEH directly registered about 42,000 victims from some 7,300 to 9,000 testimonies across 2,000 communities; the 200,000 figure is a statistical estimate extrapolating from documented cases, comparable databases, and demographic work.<sup><a href="#src7">7</a>,<a href="#src8">8</a></sup> Serious statisticians (the same school of quantitative human rights work that later served in trials worldwide) stand behind the order of magnitude, but treat 200,000 as a careful estimate, not a body-by-body count, and individual figures like "45,000 disappeared" or "626 massacres" have firmer documentation than the grand total. What is not statistically debatable is the attribution: of the violations the CEH could assign, <strong>93 percent were committed by the state and its paramilitaries, about 3 percent by the guerrillas</strong>, and 83 percent of identified victims were Maya.<sup><a href="#src8">8</a></sup> The guerrillas committed real atrocities, documented in the same report, but the war's violence was overwhelmingly one-directional. Whether the state's campaign legally constituted genocide remains politically contested inside Guatemala to this day, even though a UN commission and, twice, Guatemalan courts have said yes. More on that below.</p>
+</div>
+
+<!-- ============================================================ -->
+<div class="band memory" id="memory"></div>
+<p class="years">1996 to today</p>
+<h2>Memory and Aftermath</h2>
+
+<h3>Two truth reports, one murder</h3>
+<p>Guatemala produced two great accountings of the war. The Catholic Church's <strong>REMHI</strong> project, led by Bishop Juan Gerardi, gathered thousands of testimonies and published its report, <em>Guatemala: Nunca Más</em> (Never Again), on April 24, 1998. <strong>Two days later Gerardi was beaten to death</strong> in his garage.<sup><a href="#src8">8</a></sup> Three military men were eventually convicted for the murder in 2001, itself a landmark, since the army had never before been successfully prosecuted for a political killing.</p>
+
+<p>The UN-sponsored <strong>Commission for Historical Clarification (CEH)</strong> presented its report, <em>Guatemala: Memoria del Silencio</em> (Memory of Silence), on February 25, 1999, twelve volumes built from roughly 9,000 witnesses. Its core findings are the numbers quoted throughout this document, plus the conclusion that the state committed acts of genocide against Maya groups, and a finding that US military and intelligence support had sustained the repressive apparatus.<sup><a href="#src7">7</a>,<a href="#src8">8</a></sup> Two weeks later, on <strong>March 10, 1999</strong>, President Bill Clinton, visiting Guatemala City, said:</p>
+
+<blockquote>"It is important that I state clearly that support for military forces or intelligence units which engaged in violent and widespread repression of the kind described in the report was wrong, and the United States must not repeat that mistake."<sup><a href="#src15">15</a></sup></blockquote>
+
+<p>It is the closest thing to a formal US apology for 1954 and everything after, and it remains a startling document to read in full.</p>
+
+<h3>The genocide trial</h3>
+<p>For years the amnesty structures held. Then Guatemalan prosecutors and Maya survivor organizations, notably the Association for Justice and Reconciliation, did something no country had done before. In 2013, <strong>Efraín Ríos Montt was tried in a Guatemalan court for genocide</strong>, the first former head of state prosecuted for genocide in his own country's national courts. The charges concerned 15 massacres and 1,771 deaths among the Ixil Maya during his 1982 to 1983 rule.<sup><a href="#src12">12</a>,<a href="#src13">13</a></sup> Nearly 100 Ixil survivors testified. On May 10, 2013, the court convicted him and sentenced him to 80 years.<sup><a href="#src12">12</a></sup></p>
+
+<p>Ten days later, Guatemala's Constitutional Court vacated the verdict on procedural grounds and ordered a partial retrial, a decision issued under intense pressure from the political right, retired officers, and business associations, and widely criticized by international observers.<sup><a href="#src13">13</a>,<a href="#src14">14</a></sup> Ríos Montt died on April 1, 2018, at 91, while the retrial dragged on. Then, in September 2018, the retrial tribunal reached a remarkable split result: it unanimously affirmed that <strong>the army did commit genocide against the Maya Ixil in 1982 to 1983</strong>, while acquitting the co-defendant, his former intelligence chief.<sup><a href="#src14">14</a>,<a href="#src16">16</a></sup> So Guatemala's courts have twice found that genocide happened, even though no one is currently serving a sentence for it. Other landmark convictions have held: the Dos Erres massacre trials, the Sepur Zarco case in 2016 (the first national conviction anywhere for wartime sexual slavery), and continuing prosecutions of aging officers.</p>
+
+<h3>Guatemala since, in one paragraph and one bookend</h3>
+<p>The peace held, in the sense that the war never resumed. Many of the accords' deeper promises, on land, Indigenous rights, and taxation, went unfulfilled, and the postwar decades brought gang violence, narco-trafficking, and chronic corruption, which drove both emigration and a 12-year UN-backed anti-corruption commission (CICIG) that toppled a sitting president in 2015 before being expelled in 2019. And then a bookend almost too neat for fiction: in January 2024, Guatemala inaugurated as president <strong>Bernardo Arévalo</strong>, an anti-corruption reformer and the son of Juan José Arévalo, the first president of the Ten Years of Spring. He was born in Uruguay in 1958 because his family was in exile after the 1954 coup. Seventy years after PBSUCCESS, the democratic experiment's heir holds the office his father held. Guatemalans themselves say it is far too early to call that a happy ending, but it is at least a different chapter.</p>
+
+<!-- ============================================================ -->
+<div class="band colony" id="belize"></div>
+<p class="years">Sidebar</p>
+<h2>Belize, the claim, and the border crossing</h2>
+
+<p>Our August 14 crossing at Melchor de Mencos, with its full stop, immigration procedures, and vehicle change, is a small daily ritual of a 200-year-old dispute, and it explains why the second half of the trip suddenly happens in English.</p>
+
+<p>Spain claimed the whole isthmus but never settled the swampy Caribbean coast of Belize. British logwood and mahogany cutters did, from the 1600s, and the settlement gradually became the colony of British Honduras (1862). Independent Guatemala inherited Spain's claim and signed an 1859 treaty accepting the boundary, in exchange for which Britain agreed to help build a road from Guatemala to the coast. The road was never built, Guatemala declared the treaty void, and it has claimed some or all of Belizean territory ever since; for decades Guatemalan maps showed Belize as a Guatemalan department. Belize became independent in 1981 (with a British garrison staying on precisely because of the claim), and Guatemala only recognized it in 1991. In 2008 the two countries agreed to send the dispute to the International Court of Justice; both populations approved that by referendum (Guatemala in 2018, Belize in 2019), and the case is now before the ICJ awaiting resolution. Day to day, relations are friendly and the crossing is routine for tourists. But the separate vehicles and operators on each side, and a certain formality at that border, are the practical residue of the claim. Flagged inference: the linkage between the dispute and the vehicle-change logistics is an inference; tour operators also change vehicles at borders for ordinary licensing and insurance reasons.</p>
+
+<!-- ============================================================ -->
+<div class="band memory" id="etiquette"></div>
+<p class="years">Practical</p>
+<h2>A note on traveling through this history</h2>
+
+<p>A few things worth knowing before we are standing in Chichicastenango's incense smoke or on a boat to Santiago Atitlán, offered as judgment calls rather than rules, not established fact.</p>
+
+<p><strong>The people around us lived this.</strong> Anyone Guatemalan over about 50 has personal memory of La Violencia, and in the highlands that often means murdered or disappeared relatives, or years in a civil patrol, or both. Because the PACs conscripted whole villages, the victim and perpetrator lines can run through a single family. So the safe posture is: be interested, never investigative. Locals and guides very often do want to talk about it, and Guatemalan guides tend to raise the war themselves, but let them open the door and decide the depth.</p>
+
+<p><strong>Vocabulary.</strong> Guatemalans usually say <em>el conflicto armado</em> (the armed conflict) or <em>la violencia</em>. The word "genocide" is accurate by UN and court findings but remains politically charged inside Guatemala; some Guatemalans, particularly those aligned with the army's version of history, sharply reject it. Using "el conflicto" in conversation is neutral and always safe.</p>
+
+<p><strong>Memorials.</strong> The Parque de la Paz in Santiago Atitlán and the plaques we may see in highland churches (including inside Santo Tomás territory in Chichicastenango, where many catechists were killed) are grave sites and active places of mourning, not just historical markers. Photography with the same restraint we would use in a cemetery.</p>
+
+<p><strong>Reading and watching, for anyone who wants more.</strong> The most accessible single book on 1954 is <em>Bitter Fruit</em> by Schlesinger and Kinzer. For the war through one town on our route, <em>The Blood of Guatemala</em> (Grim) covers the highlands, and the film <em>When the Mountains Tremble</em> (1983), featuring a young Rigoberta Menchú, was shot during La Violencia itself. For a beautiful, non-heavy companion, the novel-like history <em>The Art of Political Murder</em> (Goldman) reads the Gerardi case like a detective story.</p>
+
+<!-- ============================================================ -->
+<div class="band memory" id="sources"></div>
+<h2>Sources</h2>
+<p class="backnote">Live links, as in the Tikal section. Superscript numbers in the text point here. Where a fact appears without a superscript, it is standard textbook history that appears consistently across these and mainstream reference sources; anything contested is flagged in the text or in a marked box.</p>
+
+<ol class="sources">
+  <li id="src1">Matthew Restall and Florine Asselbergs, <em>Invading Guatemala: Spanish, Nahua, and Maya Accounts of the Conquest Wars</em>, Penn State University Press. Publisher overview: <a href="https://www.psupress.org/books/titles/978-0-271-02758-6.html">psupress.org</a></li>
+  <li id="src2">Encyclopaedia Britannica, "Antigua Guatemala." <a href="https://www.britannica.com/place/Antigua-Guatemala">britannica.com</a></li>
+  <li id="src3">Wikipedia, "1773 Guatemala earthquake" (with underlying USGS and academic citations). <a href="https://en.wikipedia.org/wiki/1773_Guatemala_earthquake">en.wikipedia.org</a></li>
+  <li id="src4">Encyclopaedia Britannica, "Justo Rufino Barrios." <a href="https://www.britannica.com/biography/Justo-Rufino-Barrios">britannica.com</a></li>
+  <li id="src5">Wikipedia, "1954 Guatemalan coup d'état" (extensively cited to declassified CIA histories, Gleijeses, and Schlesinger/Kinzer). <a href="https://en.wikipedia.org/wiki/1954_Guatemalan_coup_d%27%C3%A9tat">en.wikipedia.org</a></li>
+  <li id="src6">EBSCO Research Starters, "United Fruit Company Instigates a Coup in Guatemala." <a href="https://www.ebsco.com/research-starters/history/united-fruit-company-instigates-coup-guatemala">ebsco.com</a></li>
+  <li id="src7">Commission for Historical Clarification (CEH), <em>Guatemala: Memory of Silence</em>, Conclusions and Recommendations (English, full PDF hosted by the Human Rights Data Analysis Group). <a href="https://hrdag.org/wp-content/uploads/2013/01/CEHreport-english.pdf">hrdag.org</a></li>
+  <li id="src8">Center for Justice and Accountability, "Guatemala" (summary of CEH findings, REMHI, and the Gerardi case). <a href="https://cja.org/where-we-work/guatemala/">cja.org</a></li>
+  <li id="src9">Cultural Survival Quarterly, "Massacre in Santiago Atitlán: A turning point in the Maya struggle?" <a href="https://www.culturalsurvival.org/publications/cultural-survival-quarterly/massacre-santiago-atitlan-turning-point-maya-struggle">culturalsurvival.org</a></li>
+  <li id="src10">UNESCO Memory of the World, "Guatemala Peace Agreements, 1996." <a href="https://www.unesco.org/en/memory-world/lac/guatemala-peace-agreements-1996">unesco.org</a></li>
+  <li id="src11">United Nations, "UN and the Guatemala peace process." <a href="https://www.un.org/en/yearbook/un-and-guatemala-peace-process">un.org</a></li>
+  <li id="src12">Human Rights Watch, "Guatemala: Rios Montt Convicted of Genocide" (May 10, 2013). <a href="https://www.hrw.org/news/2013/05/10/guatemala-rios-montt-convicted-genocide">hrw.org</a></li>
+  <li id="src13">National Security Archive (George Washington University), "The Guatemalan Genocide Case" and "The Guatemala Genocide Ruling, Five Years Later." <a href="https://nsarchive.gwu.edu/guatemalan-genocide-case">nsarchive.gwu.edu</a></li>
+  <li id="src14">NISGUA, "Ixil genocide trial" (case history including the 2018 retrial finding). <a href="https://nisgua.org/ixil-genocide-trial/">nisgua.org</a></li>
+  <li id="src15">The American Presidency Project, "Remarks in a Roundtable Discussion on Peace Efforts in Guatemala City," March 10, 1999 (full Clinton transcript). <a href="https://www.presidency.ucsb.edu/documents/remarks-roundtable-discussion-peace-efforts-guatemala-city">presidency.ucsb.edu</a></li>
+  <li id="src16">Encyclopaedia Britannica, "Efraín Ríos Montt." <a href="https://www.britannica.com/biography/Jose-Efrain-Rios-Montt">britannica.com</a></li>
+  <li id="src17">The White House (Clinton administration archive), "Fact Sheet: Intelligence Oversight Board Report on Guatemala," June 28, 1996. <a href="https://clintonwhitehouse6.archives.gov/1996/06/1996-06-28-fact-sheet-on-intelligence-board-guatemala-report.html">clintonwhitehouse6.archives.gov</a></li>
+  <li id="src18">The Washington Post, "Report: The CIA in Guatemala," July 7, 1996. <a href="https://www.washingtonpost.com/archive/opinions/1996/07/07/report-the-cia-in-guatemala/bb6f714b-72bc-481b-b396-fca9b8e35617/">washingtonpost.com</a></li>
+</ol>
+
+<div class="colophon">
+  <p>Companion to guatemala-primer-v2.html. Written July 29, 2026, and updated July 30, 2026 with an expanded account of the US role and a first person voice for the whole travel group, for the August 6 to 17 Maya Sky itinerary. The colored bands between eras use the three historic dye colors of highland weaving: indigo blue, cochineal red (the insect dye whose market collapse launched the coffee era in this very story), and maize gold. Facts carry citations; inferences and advice are flagged as such in the text. No em or en dashes were used in this document.</p>
+</div>
+
+</div>
+</body>
+</html>
